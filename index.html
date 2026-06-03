@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unmask — User Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="topbar">
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="brand"><span class="dot"></span>UNMASK</div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+  <aside id="side">
+    <div class="brand"><span class="dot"></span>UNMASK<small style="margin-left:-0px">User Manual</small></div>
+    <nav id="nav">
+      <a href="#intro"><span class="n">1</span>Introduction</a>
+      <a href="#prereq" class="sub">1.1 Prerequisites</a>
+      <a href="#overview" class="sub">1.2 App Overview</a>
+      <a href="#start"><span class="n">2</span>Getting started</a>
+      <a href="#account"><span class="n">3</span>Account &amp; Sign-In</a>
+      <a href="#check"><span class="n">4</span>Checking a Video</a>
+      <a href="#result"><span class="n">5</span>Understanding the Result</a>
+      <a href="#history"><span class="n">6</span>History</a>
+      <a href="#settings"><span class="n">7</span>Settings</a>
+      <a href="#limits"><span class="n">8</span>Limitations</a>
+      <a href="#trouble"><span class="n">9</span>Troubleshooting</a>
+      <a href="#faq"><span class="n">10</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="top">
+      <span class="kicker">Deepfake Detection Portal</span>
+      <h1>User Manual</h1>
+      <p>How to run Unmask, create an account, upload a video to check it for deepfake manipulation, and read the result.</p>
+      <div class="scanner" aria-hidden="true">
+        <div class="grid2"></div>
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="scanline"></div>
+        <div class="face">Analysing video &amp; audio</div>
+      </div>
+    </div>
+
+    <section id="intro">
+      <h2><span class="sn">01</span>Introduction</h2>
+      <p>Unmask is a mobile application that analyses a video and estimates whether it is authentic or has been generated or altered using deepfake techniques. The app examines both the <b>visual content</b> (the video frames) and the <b>audio</b>, and returns a confidence score as a result. When a video is submitted, the app sends it to the Unmask detection server, where a deep-learning model analyses it and returns the result.</p>
+
+      <h3 id="prereq">1.1 Prerequisites</h3>
+      <p class="lead">To use Unmask, the following are needed:</p>
+      <table class="tbl">
+        <tr><th>Requirement</th><th>Details</th></tr>
+        <tr><td><b>Mobile device</b></td><td>An Android device (Android 13 or later) or an iOS device (iOS 17 or later), with at least 4 GB of RAM.</td></tr>
+        <tr><td><b>Internet connection</b></td><td>Required, so the app can sign the user in and send the video to the detection server for analysis.</td></tr>
+        <tr><td><b>Unmask account</b></td><td>A free account (email and password), created in the app.</td></tr>
+      </table>
+
+      <h3 id="overview">1.2 Application Overview</h3>
+      <p>After signing in, Unmask is organised into three main tabs along the bottom of the screen, summarised below.</p>
+      <table class="tbl">
+        <tr><th>Tab</th><th>Purpose</th></tr>
+        <tr><td><b>Home</b></td><td>Upload a video and run the analysis; the result is shown on the same tab.</td></tr>
+        <tr><td><b>History</b></td><td>A list of the videos analysed in the app, each with its result, confidence, and date.</td></tr>
+        <tr><td><b>Settings</b></td><td>Manage the account and view app information.</td></tr>
+      </table>
+    </section>
+
+    <section id="start">
+      <h2><span class="sn">02</span>Getting started</h2>
+      <p>When Unmask is opened, a splash screen showing the app's name appears for a few seconds while the app starts. After it, the app checks whether a user is already signed in: if so, it goes straight to the <b>Home</b> screen; otherwise, it shows the <b>Welcome</b> screen, which offers two options — <b>Create Account</b> and <b>Log In</b>.</p>
+    </section>
+
+    <section id="account">
+      <h2><span class="sn">03</span>Creating an Account and Signing In</h2>
+      <p>Unmask uses a personal account so that the analysis history is tied to the individual user.</p>
+
+      <h3>3.1 Creating an account</h3>
+      <ol>
+        <li>On the Welcome screen, tap <b>Create Account</b>.</li>
+        <li>Enter a Full Name, Email, Password, and Confirm Password.</li>
+        <li>Tap <b>Create Account</b>. Once the account is created, the app opens the Home screen.</li>
+      </ol>
+      <div class="note"><div class="lab">Password requirements</div><p>The password must be at least 6 characters, and the Password and Confirm Password fields must match; otherwise the app shows an error and the account is not created.</p></div>
+
+      <h3>3.2 Logging in</h3>
+      <p>Returning users tap <b>Log In</b> on the Welcome screen, enter their email and password, and tap <b>Login</b> to open the Home screen.</p>
+
+      <h3>3.3 Resetting a forgotten password</h3>
+      <p>On the Log In screen, choose <b>Forgot Password</b>, enter the account email, and tap <b>Send Reset Link</b>. Unmask emails a password-reset link; open it to set a new password, then return to the app and log in.</p>
+    </section>
+
+    <section id="check">
+      <h2><span class="sn">04</span>Checking a Video for Deepfakes</h2>
+
+      <h3>4.1 Uploading a video</h3>
+      <ol>
+        <li>On the Home tab, tap <b>Upload</b>.</li>
+        <li>In the Upload Video panel, choose <b>Gallery</b> (to pick a video from the device gallery) or <b>Files</b> (to browse for a video file).</li>
+        <li>Select the video. A short preview of the chosen video appears, with its file name; the small <b>×</b> button removes it if the wrong file was selected.</li>
+      </ol>
+      <div class="note"><div class="lab">Supported formats</div><p>MP4 is the primary supported format; the Files option also accepts MOV, AVI, and MKV. Clear videos that show a person's face and include the original audio give the most reliable results.</p></div>
+
+      <h3>4.2 Running the analysis</h3>
+      <ol>
+        <li>With a video selected, tap <b>Analyze Video</b>.</li>
+        <li>The button changes to <b>Processing</b> and the message "Analyzing video..." appears while the app uploads the video and the model examines it. This usually takes from a few seconds up to about a minute.</li>
+        <li>When the analysis finishes, the Result screen opens automatically.</li>
+      </ol>
+    </section>
+
+    <section id="result">
+      <h2><span class="sn">05</span>Understanding the Result</h2>
+
+      <h3>5.1 The verdict</h3>
+      <p>The Result screen shows the file name, a confidence percentage inside a coloured circle, the verdict, and a short explanation. The verdict is one of two outcomes:</p>
+      <div class="verdicts">
+        <div class="vc va"><span class="badge">Authentic</span><div class="shown">Shown as "Genuine Video" (green)</div><p>No signs of manipulation were detected. Probably genuine, but still verify for critical use.</p></div>
+        <div class="vc vf"><span class="badge">Fake</span><div class="shown">Shown as "Potential Deepfake" (red)</div><p>Signs of AI manipulation were detected. Do not trust the video without human verification.</p></div>
+      </div>
+
+      <h3>5.2 The confidence score</h3>
+      <p>The percentage inside the circle is the confidence score: how strongly the model supports its verdict. A higher value indicates greater certainty.</p>
+      <div class="bands">
+        <div class="band b1"><span class="rng">85–100%</span><span class="bar"><i></i></span><span class="t">Strong result.</span></div>
+        <div class="band b2"><span class="rng">60–85%</span><span class="bar"><i></i></span><span class="t">Moderate — worth double-checking.</span></div>
+        <div class="band b3"><span class="rng">Below 60%</span><span class="bar"><i></i></span><span class="t">Low — treat the result as uncertain.</span></div>
+      </div>
+
+      <h3>5.3 Interpreting a result responsibly</h3>
+      <p>Unmask provides evidence, not a final ruling. A result is a probability-based estimate, and even a high-confidence verdict can occasionally be wrong; a low confidence score means the model is unsure. The app performs well on the manipulation types it was trained on, and a "Genuine Video" result does not certify that a video is real — it only means no manipulation was detected. For important decisions, combine the result with the video's source and other independent checks.</p>
+    </section>
+
+    <section id="history">
+      <h2><span class="sn">06</span>History</h2>
+      <p>Every video analysed in the app is added automatically to the <b>History</b> tab, which lists the file name, the verdict, the confidence, and the date and time of each scan. Before any video has been checked, the History tab shows "No scan history yet."</p>
+    </section>
+
+    <section id="settings">
+      <h2><span class="sn">07</span>Settings</h2>
+      <p>The Settings tab provides the following options:</p>
+      <table class="tbl">
+        <tr><th>Option</th><th>Description</th></tr>
+        <tr><td><b>Change Profile</b></td><td>Update the account name or email and save the changes.</td></tr>
+        <tr><td><b>Change Password</b></td><td>Set a new password after confirming the current one.</td></tr>
+        <tr><td><b>About</b></td><td>Summary of the app and its key features.</td></tr>
+        <tr><td><b>Help &amp; Support</b></td><td>Support topics and tips for getting the best results.</td></tr>
+        <tr><td><b>Delete Account</b></td><td>Permanently remove the account after confirmation; this cannot be undone.</td></tr>
+        <tr><td><b>Sign Out</b></td><td>Log out of the current account and return to the Welcome screen.</td></tr>
+      </table>
+    </section>
+
+    <section id="limits">
+      <h2><span class="sn">08</span>Limitations and Disclaimer</h2>
+      <p class="lead">To use Unmask appropriately, the following limitations should be understood:</p>
+      <ul class="checks">
+        <li>It is not a court-grade or legally binding verification system and must not be used alone to accuse a person or to prove a fact.</li>
+        <li>It detects AI manipulation of a video's faces and audio; it does not judge misleading captions, staged events, or genuine footage shown out of context.</li>
+        <li>Accuracy depends on quality: low resolution, heavy compression, poor lighting, small or hidden faces, missing audio, and very short clips all reduce reliability.</li>
+        <li>As deepfake methods evolve, a technique introduced after the model was trained may not be recognised.</li>
+        <li>Both false positives (a genuine video flagged as fake) and false negatives (a fake judged authentic) are possible.</li>
+      </ul>
+    </section>
+
+    <section id="trouble">
+      <h2><span class="sn">09</span>Troubleshooting</h2>
+      <table class="tbl">
+        <tr><th>Problem</th><th>Possible cause</th><th>Resolution</th></tr>
+        <tr><td><b>Cannot create an account</b></td><td>Email already in use, or passwords do not match.</td><td>Use a different email or log in; ensure both password fields match.</td></tr>
+        <tr><td><b>Cannot log in</b></td><td>Wrong email or password.</td><td>Re-check the details, or use Forgot Password to reset.</td></tr>
+        <tr><td><b>Reset link not received</b></td><td>Email delay or unregistered address.</td><td>Check the spam folder and confirm the email has an account.</td></tr>
+        <tr><td><b>Video will not upload</b></td><td>Unsupported or corrupted file.</td><td>Use a supported format (MP4, or MOV/AVI/MKV via Files) that plays normally.</td></tr>
+        <tr><td><b>Analysis does not complete</b></td><td>The connection dropped or the video is very large.</td><td>Check the internet connection and try again, ideally with a shorter clip.</td></tr>
+      </table>
+    </section>
+
+    <section id="faq">
+      <h2><span class="sn">10</span>Frequently Asked Questions</h2>
+      <div class="faq">
+        <div class="q"><button>Why is an account required?<span class="plus"></span></button><div class="ans"><p>An account keeps the analysis history tied to a single user and enables sign-in across sessions.</p></div></div>
+        <div class="q"><button>Which video formats are supported?<span class="plus"></span></button><div class="ans"><p>MP4 is the primary format; MOV, AVI, and MKV can also be selected through the Files option.</p></div></div>
+        <div class="q"><button>Does the app analyse the audio as well?<span class="plus"></span></button><div class="ans"><p>Yes. Unmask examines both the video frames and the audio, which helps detect manipulations affecting only the voice or only the picture.</p></div></div>
+        <div class="q"><button>Is an internet connection necessary?<span class="plus"></span></button><div class="ans"><p>Yes. The video is analysed on the detection server, so a connection is required.</p></div></div>
+        <div class="q"><button>Why was a genuine video flagged as fake?<span class="plus"></span></button><div class="ans"><p>No detector is perfect; compression, filters, or unusual lighting can cause a false positive. Re-checking with the original file is recommended.</p></div></div>
+        <div class="q"><button>Can every deepfake be detected?<span class="plus"></span></button><div class="ans"><p>No. The app is strong against known manipulation types but newer techniques may evade it, so the source should always be considered.</p></div></div>
+      </div>
+    </section>
+
+    <footer>UNMASK · DEEPFAKE VIDEO DETECTION · USER MANUAL</footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
